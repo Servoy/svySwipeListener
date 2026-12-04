@@ -1,33 +1,41 @@
 {
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "cli": {
-    "analytics": "c73821cc-c3cd-481c-a275-0657b4a6c943"
+    "analytics": "c73821cc-c3cd-481c-a275-0657b4a6c943",
+    "packageManager": "pnpm"
   },
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "@servoy/ngdesktoputils": {
+    "@servoy/swipelistener": {
       "projectType": "library",
       "root": "projects/swipelistener",
-      "sourceRoot": "projects/swipelistener/src",
+      "sourceRoot": "projects/swipelistener",
       "prefix": "lib",
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular/build:library",
           "options": {
             "tsConfig": "projects/swipelistener/tsconfig.lib.json",
-            "project": "projects/swipelistener/ng-package.json"
+            "outputPath": "dist/servoy/swipelistener",
+            "allowedNonPeerDependencies": [
+              "swiped-events"
+            ]
           },
           "configurations": {
             "production": {
               "tsConfig": "projects/swipelistener/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "compilationMode": "full"
             }
           }
         },
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
-            "tsConfig": "projects/swipelistener/tsconfig.spec.json"
+            "tsConfig": "projects/swipelistener/tsconfig.spec.json",
+            "runnerConfig": "vitest-base.config.ts"
           }
         },
         "lint": {

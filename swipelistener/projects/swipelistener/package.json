@@ -1,8 +1,10 @@
 {
   "name": "@servoy/swipelistener",
-  "version": "2026.9.1",
+  "exports": {
+    ".": "./src/public-api.ts"
+  },
+  "version": "2026.9.1-pre",
   "dependencies": {
-    "tslib": "*",
     "swiped-events": "<2"
   },
   "license": "MIT",
